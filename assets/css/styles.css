@@ -156,8 +156,8 @@ th{background:#f2fbf6}
 .pay-badges{display:flex;gap:8px;flex-wrap:wrap}.pay-badges span{background:rgba(255,255,255,.14);padding:5px 12px;border-radius:7px;font-weight:800;font-size:13px}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.16);padding:17px 16px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:14px}
 .admin-link{color:#9fd8bf!important;font-weight:700}
-.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,90px);background:#12352a;color:#fff;padding:14px 24px;border-radius:999px;font-weight:700;z-index:120;transition:.3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,calc(100% + 110px));opacity:0;visibility:hidden;pointer-events:none;background:#12352a;color:#fff;padding:14px 24px;border-radius:999px;font-weight:700;z-index:120;transition:transform .3s ease,opacity .3s ease,visibility 0s linear .3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .3s ease,opacity .3s ease}
 .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:110;display:none;place-items:center;padding:22px}
 .lightbox.show{display:grid}.lightbox img{max-height:92vh;max-width:94vw;border-radius:14px}
 .lightbox button{position:absolute;top:18px;right:22px;background:#fff;border:0;width:42px;height:42px;border-radius:50%;font-size:19px;font-weight:800}
