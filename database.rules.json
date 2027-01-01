@@ -1,0 +1,32 @@
+{
+  "rules": {
+    "banners": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "categories": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "customers": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "orders": {
+      "$orderId": {
+        ".read": true,
+        ".validate": "newData.hasChildren(['id', 'customer', 'items', 'total', 'payment', 'status', 'createdAt']) && newData.child('id').isString() && newData.child('id').val() === $orderId && newData.child('id').val().length <= 40 && newData.child('status').isString() && (newData.child('status').val() === 'pending' || newData.child('status').val() === 'confirmed' || newData.child('status').val() === 'processing' || newData.child('status').val() === 'shipped' || newData.child('status').val() === 'delivered' || newData.child('status').val() === 'cancelled') && newData.child('total').isNumber() && newData.child('total').val() >= 0 && newData.child('total').val() < 10000000 && newData.child('createdAt').isNumber() && newData.child('customer/name').isString() && newData.child('customer/name').val().length >= 3 && newData.child('customer/name').val().length <= 80 && newData.child('customer/phone').isString() && newData.child('customer/phone').val().length <= 20 && newData.child('customer/address').isString() && newData.child('customer/address').val().length <= 300 && (!newData.child('customer').hasChild('note') || (newData.child('customer/note').isString() && newData.child('customer/note').val().length <= 300)) && newData.child('items').hasChild('0') && newData.child('payment/method').isString() && newData.child('payment/method').val().length <= 20 && newData.child('payment/status').isString() && newData.child('payment/status').val().length <= 20 && (!newData.hasChild('stockApplied') || newData.child('stockApplied').isBoolean()) && (!newData.hasChild('stockRestored') || newData.child('stockRestored').isBoolean())",
+        ".write": "!data.exists() || auth != null"
+      },
+      ".read": "auth != null"
+    },
+    "products": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "settings": {
+      ".read": true,
+      ".write": "auth != null"
+    }
+  }
+}

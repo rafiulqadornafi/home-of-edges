@@ -1,0 +1,13 @@
+{
+  "name": "Home of Edges",
+  "short_name": "Home of Edges",
+  "description": "Baby shoes, dresses, diapers, toys and care in Bangladesh.",
+  "lang": "bn",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff8f3",
+  "theme_color": "#0b6e4f",
+  "icons": [
+    { "src": "assets/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
